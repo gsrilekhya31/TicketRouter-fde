@@ -1,3 +1,4 @@
 data/processed/mlflow.db
 data/processed/
 mlflow.db
+mlruns/

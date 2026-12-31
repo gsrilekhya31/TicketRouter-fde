@@ -1,4 +1,3 @@
-
 stages:
   preprocess:
     cmd: python src/preprocess.py
@@ -8,3 +7,14 @@ stages:
     outs:
       - data/processed/train.csv
       - data/processed/test.csv
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+    params:
+      - train
+    outs:
+      - models/ticket_router_model.pkl
